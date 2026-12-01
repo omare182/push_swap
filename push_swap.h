@@ -14,11 +14,15 @@ typedef struct  s_stack
 
 
 // Operations :
-void swap_sa(t_stack *a, t_stack *b);
+void swap_ab(t_stack *a, t_stack *b);
 
 
 
 //Utils :
 t_stack * ft_newlist(int c);
+t_stack	*ft_lstlast(t_stack *lst);
+
+
+
 
 # endif
