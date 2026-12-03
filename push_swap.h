@@ -3,16 +3,30 @@
 
 typedef struct  s_stack
 {
-    int * value;
+    int value;
+    int index;
     struct s_stack * next;
-    struct s_stack * bot;
+    //struct s_stack * bot;
     
 } t_stack;
+
+
+// typedef struct a_stack
+// {
+//     int *array;
+//     int top;
+//     int bottom;
+//     int size;
+// }p_stack;
+
 
 // include :
 #include <stdlib.h>
 # include <unistd.h>
 
+
+//disorder :
+double	compute_disorder(t_stack **a);
 
 // Operations :
 void rotate_ab(t_stack **a, t_stack **b);

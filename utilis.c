@@ -19,4 +19,4 @@ t_stack	*ft_lstlast(t_stack *lst)
 	while (lst -> next != NULL)
 		lst = lst -> next;
 	return (lst);
-}1
+}
