@@ -15,7 +15,7 @@ t_stack * ft_newlist(int c)
 t_stack	*ft_lstlast(t_stack *lst)
 {
 	if (!lst)
-		return (NULL);
+		return (NULL); 
 	while (lst -> next != NULL)
 		lst = lst -> next;
 	return (lst);
