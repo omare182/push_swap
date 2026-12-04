@@ -1,8 +1,8 @@
 #include "push_swap.h"
 
-double	compute_disorder(t_stack **a)
+float	compute_disorder(t_stack **a)
 {
-    double total_d;
+    float total_d;
     int dis;
     t_stack * n;
     t_stack * j;
@@ -26,7 +26,7 @@ double	compute_disorder(t_stack **a)
     }
     if(total_d == 0)
         return (0.0);
-    return ((double) dis / total_d);
+    return ((float) dis / total_d);
 }
 
 // #include "push_swap.h"
