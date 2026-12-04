@@ -28,6 +28,10 @@ typedef struct  s_stack
 //disorder :
 double	compute_disorder(t_stack **a);
 
+// ranking :
+void ranking_stack(t_stack **a);
+
+
 // Operations :
 void rotate_ab(t_stack **a, t_stack **b);
 void rotate_a(t_stack **a);
