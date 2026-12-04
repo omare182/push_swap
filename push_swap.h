@@ -20,9 +20,24 @@ typedef struct  s_stack
 // }p_stack;
 
 
+// typedef struct  p_stack
+// {   
+//     int simple;
+//     int 
+
+
+
+// } comp;
+
 // include :
 #include <stdlib.h>
 # include <unistd.h>
+
+
+
+
+// parsing : 
+int is_valid_number(char **av);
 
 
 //disorder :
@@ -33,6 +48,7 @@ void ranking_stack(t_stack **a);
 
 
 // Operations :
+void rotate(t_stack **a);
 void rotate_ab(t_stack **a, t_stack **b);
 void rotate_a(t_stack **a);
 void rotate_b(t_stack **a);
@@ -54,6 +70,9 @@ t_stack    *ft_lstlast(t_stack *lst);
 
 
 
+
+// select sort :
+void sort_select_a(t_stack **a, int i);
 
 
 // printf:

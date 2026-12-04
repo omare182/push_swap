@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void push_b(t_stack **a, t_stack **b)
 {
@@ -21,5 +21,5 @@ void push_a(t_stack **a, t_stack **b)
 	*b = (*b) -> next;
 	n -> next = *a;
 	*a = n;
-    t_printf("pa\n");
+    ft_printf("pa\n");
 }

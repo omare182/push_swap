@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void rotate(t_stack **a)
 {
@@ -10,6 +10,7 @@ void rotate(t_stack **a)
 	n -> next = NULL;
 	ft_lstlast(*a) -> next = n;
 }
+
 void rotate_ab(t_stack **a, t_stack **b)
 {
 

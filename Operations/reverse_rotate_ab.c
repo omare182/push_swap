@@ -1,5 +1,4 @@
-#include "push_swap.h"
-
+#include "../push_swap.h"
 void reverse_rotate_s(t_stack **a)
 {
     t_stack *n;
