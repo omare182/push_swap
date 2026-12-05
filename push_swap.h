@@ -73,7 +73,8 @@ t_stack    *ft_lstlast(t_stack *lst);
 
 // select sort :
 void sort_select_a(t_stack **a, int i);
-
+// chunk sort : 
+void Chunk_based_sorting(t_stack **a, t_stack **b);
 
 // printf:
 # include <stdarg.h>

@@ -18,12 +18,16 @@ void swap_ab(t_stack **a,t_stack **b)
 }
 void swap_a(t_stack **a)
 {
+    if (!a || !*a || !(*a) -> next)
+	   return;
     swap_s(a);
     ft_printf("sa\n");
 }
 
 void swap_b(t_stack **b)
 {
+    if (!b || !b || !(*b) -> next)
+	   return;
     swap_s(b);
     ft_printf("sb\n");
 }
