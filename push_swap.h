@@ -1,89 +1,74 @@
-# ifndef PUSH_SWAP
-# define PUSH_SWAP
 
-typedef struct  s_stack
-{
-    int value;
-    int index;
-    struct s_stack * next;
-    //struct s_stack * bot;
-    
-} t_stack;
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
 
-
-// typedef struct a_stack
-// {
-//     int *array;
-//     int top;
-//     int bottom;
-//     int size;
-// }p_stack;
-
-
-// typedef struct  p_stack
-// {   
-//     int simple;
-//     int 
-
-
-
-// } comp;
-
-// include :
-#include <stdlib.h>
+# include <stdlib.h>
 # include <unistd.h>
-
-
-
-
-// parsing : 
-int is_valid_number(char **av);
-
-
-//disorder :
-double	compute_disorder(t_stack **a);
-
-// ranking :
-void ranking_stack(t_stack **a);
-
-
-// Operations :
-void rotate(t_stack **a);
-void rotate_ab(t_stack **a, t_stack **b);
-void rotate_a(t_stack **a);
-void rotate_b(t_stack **a);
-void swap_ab(t_stack **a, t_stack **b);
-void swap_a(t_stack **a);
-void swap_b(t_stack **a);
-void reverse_rotate(t_stack **a);
-void reverse_rotate_ab(t_stack **a, t_stack **b);
-void reverse_rotate_a(t_stack **a);
-void reverse_rotate_b(t_stack **b);
-void push_b(t_stack **a, t_stack **b);
-void push_a(t_stack **a, t_stack **b);
-
-
-
-//Utils :
-t_stack * ft_newlist(int c);
-t_stack    *ft_lstlast(t_stack *lst);
-
-
-
-
-// select sort :
-void sort_select_a(t_stack **a, int i);
-
-
-// printf:
 # include <stdarg.h>
 
+/* STACK STRUCTURE */
 
-int ft_printf(const char *, ...);
-int ft_processing(va_list list, int c);
-int ft_putnbr(int n);
-int ft_putnbr_unis(unsigned int n);
-int ft_putchar(char c);
-int ft_putstr(char *s);
+typedef struct a_stack
+{
+	int	*array;
+	int	top;
+	int	bottom;
+	int	size;
+}	t_stack;
+
+/* PARSING */
+
+int		is_valid_number(char **av);
+
+/* DISORDER */
+
+double	compute_disorder(t_stack **a);
+
+/* RANKING */
+
+void	ranking_stack(t_stack **a);
+
+/* STACK UTILITIES */
+
+int		stack_count(t_stack **stack);
+
+/* SELECTION SORT */
+
+int		find_min_position(t_stack **stack);
+void	move_min_to_top(t_stack **a);
+void	selection_sort(t_stack **a, t_stack **b);
+void	sort_select_a(t_stack **a, int i);
+
+/* SWAP OPERATIONS */
+
+void	swap_a(t_stack **a);
+void	swap_b(t_stack **b);
+void	swap_ab(t_stack **a, t_stack **b);
+
+/* PUSH OPERATIONS */
+
+void	push_a(t_stack **a, t_stack **b);
+void	push_b(t_stack **a, t_stack **b);
+
+/* ROTATE OPERATIONS */
+
+void	rotate_a(t_stack **a);
+void	rotate_b(t_stack **b);
+void	rotate_ab(t_stack **a, t_stack **b);
+
+/* REVERSE ROTATE OPERATIONS */
+
+void	reverse_rotate_a(t_stack **a);
+void	reverse_rotate_b(t_stack **b);
+void	reverse_rotate_ab(t_stack **a, t_stack **b);
+
+/* FT_PRINTF */
+
+int		ft_printf(const char *format, ...);
+int		ft_processing(va_list list, int c);
+int		ft_putnbr(int n);
+int		ft_putnbr_unis(unsigned int n);
+int		ft_putchar(char c);
+int		ft_putstr(char *s);
 
 #endif

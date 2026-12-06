@@ -1,34 +1,38 @@
-#include "../push_swap.h"
 
-void rotate(t_stack **a)
+#include "push_swap.h"
+
+static void	rotate(t_stack *stack)
 {
-	t_stack *n;
-	if(!a || !*a || !(*a) -> next)
-		return;
-	n = *a;
-	*a = (*a) -> next;
-	n -> next = NULL;
-	ft_lstlast(*a) -> next = n;
+	int	tmp;
+	int	i;
+
+	if (!stack || stack->size < 2)
+		return ;
+	tmp = stack->array[stack->top];
+	i = stack->top;
+	while (i < stack->bottom - 1)
+	{
+		stack->array[i] = stack->array[i + 1];
+		i++;
+	}
+	stack->array[stack->bottom - 1] = tmp;
 }
 
-void rotate_ab(t_stack **a, t_stack **b)
-{
-
-	if(a && *a && (*a) -> next)
-		rotate(a);
-	if(b && *b && (*b) -> next)	
-		rotate(b);
-    ft_printf("rr\n");
-}
-
-void rotate_a(t_stack **a)
+void	ra(t_stack *a)
 {
 	rotate(a);
-    ft_printf("ra\n");
+	write(1, "ra\n", 3);
 }
 
-void rotate_b(t_stack **b)
+void	rb(t_stack *b)
 {
 	rotate(b);
-    ft_printf("rb\n");
+	write(1, "rb\n", 3);
+}
+
+void	rr(t_stack *a, t_stack *b)
+{
+	rotate(a);
+	rotate(b);
+	write(1, "rr\n", 3);
 }
