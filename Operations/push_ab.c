@@ -1,25 +1,25 @@
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-static void	push(t_stack *src, t_stack *dst)
+static int	push_stack(t_stack **dst, t_stack **src)
 {
-	if (!src || !dst || src->size == 0)
-		return ;
-	dst->top--;
-	dst->array[dst->top] = src->array[src->top];
-	src->top++;
-	dst->size++;
-	src->size--;
+	t_stack	*temp;
+
+	if (!dst || !src || !*src)
+		return (0);
+    temp = *src;
+    *src = (*src)->next;
+    temp-next = *dst;
+    *dst = temp;
+	return (1);
 }
-
-void	pa(t_stack *a, t_stack *b)
+void    push_a(t_stack **a , t_stack **b)
 {
-	push(b, a);
-	write(1, "pa\n", 3);
+    if (push_stack(a, b))
+        write(1, "pa\n", 3);
 }
-
-void	pb(t_stack *a, t_stack *b)
+void    push_b(t_stack **a, t_stack **b)
 {
-	push(a, b);
-	write(1, "pb\n", 3);
+    if (push_stack(b, a))
+        write(1, "pb\n", 3);
 }

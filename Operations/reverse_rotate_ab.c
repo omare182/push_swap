@@ -1,38 +1,49 @@
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-static void	reverse_rotate(t_stack *stack)
+static int	reverse_rotate(t_stack **stack)
 {
-	int	tmp;
-	int	i;
+	t_stack	*previous;
+	t_stack	*last;
 
-	if (!stack || stack->size < 2)
-		return ;
-	tmp = stack->array[stack->bottom - 1];
-	i = stack->bottom - 1;
-	while (i > stack->top)
+	if (!stack || !*stack || !(*stack)->next)
+		return (0);
+
+	last = *stack;
+	previous = NULL;
+
+	while (last->next)
 	{
-		stack->array[i] = stack->array[i - 1];
-		i--;
+		previous = last;
+		last = last->next;
 	}
-	stack->array[stack->top] = tmp;
+	previous->next = NULL;
+	last->next = *stack;
+	*stack = last;
+
+	return (1);
 }
 
-void	rra(t_stack *a)
+void	rrotate_a(t_stack **a)
 {
-	reverse_rotate(a);
-	write(1, "rra\n", 4);
+	if (reverse_rotate(a))
+		write(1, "rra\n", 4);
 }
 
-void	rrb(t_stack *b)
+void	rrotate_b(t_stack **b)
 {
-	reverse_rotate(b);
-	write(1, "rrb\n", 4);
+	if (reverse_rotate(b))
+		write(1, "rrb\n", 4);
 }
 
-void	rrr(t_stack *a, t_stack *b)
+void	rrotate_ab(t_stack **a, t_stack **b)
 {
-	reverse_rotate(a);
-	reverse_rotate(b);
-	write(1, "rrr\n", 4);
+	int	changed_a;
+	int	changed_b;
+
+	changed_a = reverse_rotate(a);
+	changed_b = reverse_rotate(b);
+
+	if (changed_a || changed_b)
+		write(1, "rrr\n", 4);
 }
