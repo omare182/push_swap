@@ -3,8 +3,8 @@ void    init_data(t_data *data)
 {
     data->a = NULL;
     data->b = NULL;
-    data->stategy.value = ADAPTIVE;
-    data->selected.value = ADAPTIVE;
+    data->strategy = ADAPTIVE;
+    data->selected = ADAPTIVE;
     data->disorder = 0;
     data->bench.enabled = 0;
 }

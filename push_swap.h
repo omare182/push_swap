@@ -5,6 +5,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdarg.h>
+#include <limits.h>
 
 /* STACK STRUCTURE */
 
@@ -44,8 +45,8 @@ typedef struct s_data
 {
 	t_stack *a;
 	t_stack *b;
-	t_stack stategy;
-	t_stack selected;
+	t_strategy strategy;
+	t_strategy selected;
 	double disorder;
 	t_bench bench;
 }	t_data;
@@ -61,6 +62,10 @@ int		ft_putstr(char *s);
 
 int		stack_len(t_stack **stack);
 double	calcule_desorder(t_stack **stack);
+
+int	is_valid_number(const char *str);
+int	convert_number(const char *str, int *result);
+int	has_duplicate(t_stack **a, int value);
 
 int	ft_atoi(const char *str);
 static int	ft_check_long(const char *str, int sign, int pos);
