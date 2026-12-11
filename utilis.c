@@ -1,25 +1,5 @@
 #include "push_swap.h"
 
-t_stack * ft_newlist(int c)
-{
-    t_stack * t;
-    t = malloc(sizeof(t_stack));
-    if(!t)
-        return (NULL);
-    t -> value = c;
-    t -> next = NULL;
-    return (t);
-}
-
-
-t_stack	*ft_lstlast(t_stack *lst)
-{
-	if (!lst)
-		return (NULL); 
-	while (lst -> next != NULL)
-		lst = lst -> next;
-	return (lst);
-}
 int	ft_isdigit(int c)
 {
 	if (c >= '0' && c <= '9')
@@ -47,7 +27,7 @@ static int	ft_check_long(const char *str, int sign, int pos)
 	}
 	return (final_number * sign);
 }
-int	ft_atoi(const char *str)
+int	ft_atoi(char *str)
 {
 	int		i;
 	int		sign;
@@ -64,16 +44,50 @@ int	ft_atoi(const char *str)
 	}
 	return (ft_check_long(str, sign, i));
 }
+size_t	ft_strlen(const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
 int ft_strncmp(char *s1, char *s2, size_t n)
 {
-    int i;
+    size_t i;
 
     i = 0;
-    while (s1[i])
+    while (i < n)
     {
-        if (s1[i] != s2[i])
-            return ((unsigned char)s1[i] - (unsigned char)s2);
+        if (s1[i] != s2[i] || s1[i] == '\0')
+            return ((unsigned char)s1[i] - (unsigned char)s2[i]);
         i++;
     }
     return (0);
+}
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	char	*sub;
+	size_t	s_len;
+	size_t	i;
+
+	if (!s)
+		return (NULL);
+	s_len = ft_strlen(s);
+	if (start >= s_len)
+		len = 0;
+	else if (len > s_len - start)
+		len = s_len - start;
+	sub = malloc(sizeof(char) * (len + 1));
+	if (!sub)
+		return (NULL);
+	i = 0;
+	while (i < len)
+	{
+		sub[i] = s[start + i];
+		i++;
+	}
+	sub[i] = '\0';
+	return (sub);
 }
