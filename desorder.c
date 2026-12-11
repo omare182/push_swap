@@ -1,20 +1,5 @@
 #include "push_swap.h"
-int stack_len(t_stack **stack)
-{
-    int i;
-    t_stack *current;
 
-    if (!stack || !*stack)
-        return (0);
-    i = 0;
-    current = *stack;
-    while (current)
-    {
-        i++;
-        current = (current)->next;
-    }
-    return (i);
-}
 double  calcule_desorder(t_stack **stack)
 {
     int inversion;

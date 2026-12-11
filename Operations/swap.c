@@ -1,38 +1,39 @@
 #include "../push_swap.h"
 
-static void swap(t_stack ** s)
+static int	swap(t_stack **s)
 {
-    t_stack *first;
-    t_stack *second;
+	t_stack	*first;
+	t_stack	*second;
 
-    if (!s || *s || (*s)->next)
-        return ;
-    first = *s;
-    second = (*s)->next;
+	if (!s || !*s || !(*s)->next)
+		return (0);
+	first = *s;
+	second = first->next;
+	first->next = second->next;
+	second->next = first;
+	*s = second;
+	return (1);
+}
 
-    first->next = second->next;
-    second->next = first;
-    s = second;
-}
-void swap_a(t_stack **a)
-[
-    if (!a ||  !*a || (*a->next))
-        return ;
-    swap(a);
-    write(1, "sa\n", 3);
-]
-void swap_b(t_stack **b)
+void	swap_a(t_stack **a)
 {
-    if (!b || !*b || (*b)->next)
-        return ;
-    swap(b);
-    write(1, "sb\n", 3);
+	if (swap(a))
+		write(1, "sa\n", 3);
 }
-void swap_ab(t_stack **a, t_stack **b)
+
+void	swap_b(t_stack **b)
 {
-    if (!a || !*a || (*a)->next)
-        return ;
-    swap(a);
-    swap(b);
-    write(1, "ss\n", 3);
+	if (swap(b))
+		write(1, "sb\n", 3);
+}
+
+void	swap_ab(t_stack **a, t_stack **b)
+{
+	int	changed_a;
+	int	changed_b;
+
+	changed_a = swap(a);
+	changed_b = swap(b);
+	if (changed_a || changed_b)
+		write(1, "ss\n", 3);
 }

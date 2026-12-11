@@ -9,7 +9,7 @@ static int	push_stack(t_stack **dst, t_stack **src)
 		return (0);
     temp = *src;
     *src = (*src)->next;
-    temp-next = *dst;
+    temp->next = *dst;
     *dst = temp;
 	return (1);
 }

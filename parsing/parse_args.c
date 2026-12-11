@@ -1,6 +1,17 @@
 #include "push_swap.h"
 
-int parse_flags(int argc, char **argv, t_data *data, int *start)
+int parse_args(int ac,char **av, t_data *data)
 {
+    int i;
+    int seen;
 
+    i = 1;
+    while (i < ac)
+    {
+        seen = 0;
+        if (!parse_argument(av[i], data, &seen))
+            return (0);
+        i++;
+    }
+    return (1);
 }

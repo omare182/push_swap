@@ -29,7 +29,7 @@ static int	check_value(long n, int digit, int sign)
 	return (1);
 }
 
-int	convert_number(const char *str, int *result)
+int	convert_number(char *str, int *result)
 {
 	int		i;
 	int		sign;
@@ -40,8 +40,8 @@ int	convert_number(const char *str, int *result)
 	sign = 1;
 	res = 0;
 
-    if (!str || !result || !is_valid_number(str))
-        return (0);
+	if (!str || !result || !is_valid_number(str))
+		return (0);
 	if (str[i] == '-' || str[i] == '+')
 	{
 		if (str[i] == '-')
@@ -60,9 +60,9 @@ int	convert_number(const char *str, int *result)
 }
 int	has_duplicate(t_stack **a, int value)
 {
-	t_stack *temp;
+	t_stack	*temp;
 
-	if (!a || *a)
+	if (!a || !*a)
 		return (0);
 	temp = *a;
 	while (temp)
@@ -73,14 +73,15 @@ int	has_duplicate(t_stack **a, int value)
 	}
 	return (0);
 }
-int parse_number(char *str, t_data *data)
-{
-	int result;
-	t_stack *new;
 
-	if (convert_number(str, &result))
+int	parse_number(char *str, t_data *data)
+{
+	int		result;
+	t_stack	*new;
+
+	if (!convert_number(str, &result))
 		return (0);
-	if (!has_duplicate(&data->a, result))
+	if (has_duplicate(&data->a, result))
 		return (0);
 	new = ft_newlist(result);
 	if (!new)

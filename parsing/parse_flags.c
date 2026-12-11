@@ -22,10 +22,10 @@ static int set_strategy(char *str, t_data *data)
 		data->strategy = ADAPTIVE;
 	else
 		return (0);
-    return (1);
     }
+    return (1);
 }
-int pars_flag(char *str, t_data *data, int *seen)
+int parse_flag(char *str, t_data *data, int *seen)
 {
     if (!str || !data || !seen)
         return (0);
