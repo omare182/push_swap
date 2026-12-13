@@ -47,7 +47,7 @@ void radix_sort(t_stack **a, t_stack **b)
     }
 }
 
-
+/* 
 #include <stdio.h>
 
 int main(void)
@@ -109,4 +109,4 @@ int main(void)
         printf("\nError: Stack B is not empty\n");
 
     return (0);
-}
+} */
