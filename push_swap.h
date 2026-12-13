@@ -60,6 +60,7 @@ void reverse_rotate_ab(t_stack **a, t_stack **b);
 void reverse_rotate_a(t_stack **a);
 void reverse_rotate_b(t_stack **b);
 void push_b(t_stack **a, t_stack **b);
+
 void push_a(t_stack **a, t_stack **b);
 
 

@@ -1,6 +1,6 @@
 #include "../push_swap.h"
 
-static  int chunk_size_max(t_stack **a)
+static  int stack_size_max(t_stack **a)
 {
     int chunk;
     t_stack *n;
@@ -180,4 +180,8 @@ int	main(void)
 	printf("\n");
 	return (0);
 }
+<<<<<<< HEAD
  */
+=======
+ */
+>>>>>>> 8950ab5 (fix)
