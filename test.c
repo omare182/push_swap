@@ -1,5 +1,5 @@
 #include "push_swap.h"
-
+#include <stdio.h>
 static int max_bit_index(t_stack **a)
 {
     t_stack *n;
@@ -12,10 +12,10 @@ static int max_bit_index(t_stack **a)
     while(n)
     {
         if (m < n -> index)
-            m = (*a) -> index;
+            m = n -> index;
         n = n -> next;
     }
-    while (m >> i & 1)
+    while (m >> i != 0)
         i++;
     return (i);
 }
@@ -37,9 +37,9 @@ int	main(void)
 	n4.value = 1;
 
 	n1.index = 499;
-	n2.index = 499;
-	n3.index = 499;
-	n4.index = 499;
+	n2.index = 4;
+	n3.index = 49;
+	n4.index = 9;
 
 	n1.next = &n2;
 	n2.next = &n3;

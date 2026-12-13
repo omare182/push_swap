@@ -40,6 +40,8 @@ typedef struct  s_stack
 int is_valid_number(char **av);
 
 
+
+
 //disorder :
 double	compute_disorder(t_stack **a);
 
@@ -76,6 +78,7 @@ t_stack    *ft_lstlast(t_stack *lst);
 void sort_select_a(t_stack **a, int i);
 // chunk sort : 
 void Chunk_based_sorting(t_stack **a, t_stack **b);
+int stack_size_max(t_stack **a);
 
 // printf:
 # include <stdarg.h>

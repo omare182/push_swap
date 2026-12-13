@@ -1,8 +1,8 @@
 #include "../push_swap.h"
 
-static  int stack_size_max(t_stack **a)
+ int stack_size_max(t_stack **a)
 {
-    int chunk;
+	    int chunk;
     t_stack *n;
 
     n = *a;
@@ -36,7 +36,7 @@ static void ft_push_b_chunk(t_stack **a, t_stack **b, int chunk)
 			push_b(a,b);
 			i++;
 			if (i == chunk)
-				chunk += ft_sqrt(chunk_size_max(a));
+				chunk += ft_sqrt(stack_size_max(a));
 		}
 		else
 			rotate_a(a);
@@ -61,7 +61,7 @@ static int ft_search_position(t_stack **b, int index)
 static void ft_push_a_chunk(t_stack **a, t_stack **b)
 {
 	int i;
-	i = chunk_size_max(b) - 1;
+	i = stack_size_max(b) - 1;
 	while(*b)
 	{
 		if((*b) -> index == i)
@@ -83,7 +83,7 @@ void Chunk_based_sorting(t_stack **a, t_stack **b)
 {
     int chunk;
 
-    chunk = ft_sqrt(chunk_size_max(a)) - 1;
+    chunk = ft_sqrt(stack_size_max(a)) - 1;
 	if(chunk < 2)
 		return;
 	ft_push_b_chunk(a,b,chunk);
@@ -179,9 +179,4 @@ int	main(void)
 		printf("Empty");
 	printf("\n");
 	return (0);
-}
-<<<<<<< HEAD
- */
-=======
- */
->>>>>>> 8950ab5 (fix)
+}*/

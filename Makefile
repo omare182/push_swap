@@ -1,12 +1,14 @@
 NAME = push_swap
 CC = cc 
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS =
 
 SRC = main.c \
         $(wildcard alg/*.c) \
         $(wildcard Operations/*.c) \
         $(wildcard parsing/*.c) \
-        $(wildcard utils/*.c)
+        $(wildcard mini_printf/*.c) \
+        disorder.c \
+        ranking.c \ utils \
 
 OBJ = $(SRC:.c=.o)
 
