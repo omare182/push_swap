@@ -1,11 +1,10 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -g -O0
 CPPFLAGS = -I.
 
 SRCS = main.c \
-       utilis.c \
        desorder.c \
        Operations/push_ab.c \
        Operations/reverse_rotate_ab.c \
@@ -16,13 +15,16 @@ SRCS = main.c \
        algorithms/simple.c \
        parsing/parse_args.c \
        parsing/parse_flags.c \
-       parsing/init_data.c \
        parsing/parse_argument.c \
        parsing/parse_number.c \
        utils/stack_utils.c \
        utils/free_utils.c \
        utils/error.c \
-       utils/ft_split.c
+       utils/ft_split.c \
+       utils/utilis.c \
+       utils/utils_1.c \
+       parsing/init_data.c \
+       ranking.c
 
 OBJS = $(SRCS:.c=.o)
 
