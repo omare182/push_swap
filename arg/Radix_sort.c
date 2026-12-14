@@ -32,7 +32,7 @@ void radix_sort(t_stack **a, t_stack **b)
     bit = 0;
     while (i < n && bit < bit_max)
     {
-        if(((*a) -> index >> bit & 1 )== 0)
+        if(((*a) -> index >> bit & 1) == 0)
             push_b(a,b);
         else
             rotate_a(a);
