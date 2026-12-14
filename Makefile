@@ -1,31 +1,48 @@
 NAME = push_swap
-CC = cc 
-CFLAGS =
 
-SRC = main.c \
-        $(wildcard alg/*.c) \
-        $(wildcard Operations/*.c) \
-        $(wildcard parsing/*.c) \
-        $(wildcard mini_printf/*.c) \
-        disorder.c \
-        ranking.c \ utils \
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
 
-OBJ = $(SRC:.c=.o)
+SRCS = main.c \
+       desorder.c \
+       Operations/push_ab.c \
+       Operations/reverse_rotate_ab.c \
+       Operations/rotate_ab.c \
+       Operations/swap.c \
+       mini_printf/printf.c \
+       mini_printf/printf_utils.c \
+       arg/adaptive.c \
+       arg/Chunk_based.c \
+       arg/Radix_sort.c \
+       arg/Selection_sort.c \
+       parsing/parse_args.c \
+       parsing/parse_flags.c \
+       parsing/parse_argument.c \
+       parsing/parse_number.c \
+       utils/stack_utils.c \
+       utils/free_utils.c \
+       utils/error.c \
+       utils/ft_split.c \
+       utils/utilis.c \
+       utils/utils_1.c \
+       parsing/init_data.c \
+       ranking.c
+
+OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-    $(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.c    push_swap.h
-    $(CC) $(CFLAGS) -c $< -o $@
+%.o: %.c push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-    rm -f $(OBJ)
+	rm -f $(OBJS)
 
 fclean: clean
-    rm -f $(NAME)
+	rm -f $(NAME)
 
-re: fclean all
-
-.PHONY: all clean fclean re
+re: fclean
+	$(MAKE) all

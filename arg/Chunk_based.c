@@ -74,7 +74,7 @@ static void ft_push_a_chunk(t_stack **a, t_stack **b)
 			if(ft_search_position(b,i) <= i / 2)
 				rotate_b(b);
 			else
-				reverse_rotate_b(b);
+				rrotate_b(b);
 		}	
 	}
 

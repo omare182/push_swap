@@ -15,18 +15,18 @@ void reverse_rotate_s(t_stack **a)
     *a = n;
 }
 
-void reverse_rotate_ab(t_stack **a, t_stack **b)
+void rrotate_ab(t_stack **a, t_stack **b)
 {
     reverse_rotate_s(a);
     reverse_rotate_s(b);
     ft_printf("rrr\n");
 }
-void reverse_rotate_a(t_stack **a)
+void rrotate_a(t_stack **a)
 {
     reverse_rotate_s(a);
     ft_printf("rra\n");
 }
-void reverse_rotate_b(t_stack **b)
+void rrotate_b(t_stack **b)
 {
     reverse_rotate_s(b);
     ft_printf("rrb\n");
