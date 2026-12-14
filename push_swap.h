@@ -75,11 +75,11 @@ int			stack_len(t_stack **stack);
 
 /* ==================== STRING UTILITIES ==================== */
 
-size_t		ft_strlen(const char *s);
+size_t		ft_strlen(char const *s);
 int			ft_atoi(char *str);
 int			ft_isdigit(int c);
-int			ft_strncmp(const char *s1, const char *s2, size_t n);
-char		**ft_split(char const *s, char c);
+int			ft_strncmp(char *s1, char *s2, size_t n);
+char		**ft_split(char *s, char c);
 char		*ft_substr(char const *s, unsigned int start, size_t len);
 
 /* ==================== MEMORY MANAGEMENT ==================== */
@@ -127,5 +127,12 @@ int			ft_putnbr(int n);
 int			ft_putnbr_unis(unsigned int n);
 int			ft_putchar(char c);
 int			ft_putstr(char *s);
+
+// ranking
+void    ranking(t_stack **a);
+
+void selection_sort(t_stack **a, t_stack **b);
+
+void	init_data(t_data *data);
 
 #endif

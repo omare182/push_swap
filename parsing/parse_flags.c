@@ -31,7 +31,7 @@ int parse_flag(char *str, t_data *data, int *seen)
         return (0);
     if (ft_strncmp(str, "--bench", 8) == 0)
     {
-        if (data->bench.enabled)
+        if (data->bench.enabled)   // when bench is one of the fkags we can not recognize the second flag(simpl complex medium)
             return (0);
         data->bench.enabled = 1;
         return (1);
