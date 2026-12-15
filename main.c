@@ -18,6 +18,10 @@ int	main(int ac, char **av)
 	ranking(&data.a);
 	if (data.strategy == SIMPLE)
 		selection_sort(&data);
+	if (data.strategy == MEDIUM)
+		selection_sort(&data);
+	if (data.strategy == COMPLEX)
+		selection_sort(&data);
 	if (data.bench.enabled)
 		print_bench(&data);
 	free_data(&data);
