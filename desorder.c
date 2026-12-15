@@ -12,10 +12,10 @@ double	calcule_desorder(t_stack **a)
     n = *a;
     total_d = 0;
     dis = 0;
-    while(n -> next != NULL)
+    while(n)
     {
         j = n -> next;
-        while(j -> next != NULL)
+        while(j)
         {
             if(n -> value > j -> value)
                 dis++;
@@ -26,5 +26,5 @@ double	calcule_desorder(t_stack **a)
     }
     if(total_d == 0)
         return (0.0);
-    return ((float) dis / total_d);
+    return ((double) dis / total_d);
 }

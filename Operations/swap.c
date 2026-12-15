@@ -26,7 +26,7 @@ void swap_a(t_stack **a)
 
 void swap_b(t_stack **b)
 {
-    if (!b || !b || !(*b) -> next)
+    if (!b || !*b || !(*b) -> next)
 	   return;
     swap_s(b);
     ft_printf("sb\n");

@@ -43,12 +43,13 @@ void    ft_lstadd_back(t_stack **stack, t_stack *new)
 int stack_len(t_stack **stack)
 {
     int i;
+    t_stack * n;
 
     i = 0;
-
-    while (*stack)
+    n = *stack;
+    while (n)
     {
-        *stack = (*stack)->next;
+        n = (n)->next;
         i++;
     }
     return (i);

@@ -4,7 +4,7 @@ int	main(int ac, char **av)
 {
 	t_data	data;
 
-	if (ac == 1)
+	if (ac < 2)
 		return (0);
 	init_data(&data);
 	if (!parse_args(ac, av, &data))
@@ -17,7 +17,7 @@ int	main(int ac, char **av)
 	if (data.disorder > 0.0)
 	{
 		ranking(&data.a);
-		Selection_sort(&data.a, &data.b);
+		adaptive(data.disorder, &data.a, &data.b);
 	}
 	free_data(&data);
 	return (0);
