@@ -4,7 +4,7 @@ int	main(int ac, char **av)
 {
 	t_data	data;
 
-	if (ac < 2)
+	if (ac == 1)
 		return (0);
 	init_data(&data);
 	if (!parse_args(ac, av, &data))
@@ -14,11 +14,15 @@ int	main(int ac, char **av)
 		return (1);
 	}
 	data.disorder = calcule_desorder(&data.a);
-	if (data.disorder > 0.0)
-	{
-		ranking(&data.a);
-		adaptive(data.disorder, &data.a, &data.b);
-	}
+	ranking(&data.a);
+	if (data.strategy == SIMPLE)
+		selection_sort(&data);
+	if (data.strategy == MEDIUM)
+		Chunk_based_sorting(&data);
+	if (data.strategy == COMPLEX)
+		radix_sort(&data);
+	if (data.bench.enabled)
+		print_bench(&data);
 	free_data(&data);
 	return (0);
 }

@@ -1,30 +1,30 @@
 #include "push_swap.h"
 
-double	calcule_desorder(t_stack **a)
+double	calcule_desorder(t_stack **stack)
 {
-    double total_d;
-    int dis;
-    t_stack * n;
-    t_stack * j;
+	t_stack	*current;
+	t_stack	*next;
+	double	inversion;
+	double	total_pairs;
 
-    if (!a || !*a)
+	if (!stack || !*stack)
 		return (0.0);
-    n = *a;
-    total_d = 0;
-    dis = 0;
-    while(n)
-    {
-        j = n -> next;
-        while(j)
-        {
-            if(n -> value > j -> value)
-                dis++;
-            total_d++;
-            j = j -> next;
-        }
-        n = n -> next;
-    }
-    if(total_d == 0)
-        return (0.0);
-    return ((double) dis / total_d);
+	inversion = 0;
+	total_pairs = 0;
+	current = *stack;
+	while (current)
+	{
+		next = current->next;
+		while (next)
+		{
+			total_pairs++;
+			if (current->value > next->value)
+				inversion++;
+			next = next->next;
+		}
+		current = current->next;
+	}
+	if (total_pairs == 0)
+		return (0.0);
+	return (inversion / total_pairs);
 }

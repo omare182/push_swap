@@ -33,7 +33,7 @@ static void ft_push_b_chunk(t_stack **a, t_stack **b, int chunk)
 	{
 		if((*a) -> index < chunk)
 		{
-			push_b(a,b);
+			push_b(&a);
 			i++;
 			if (i == chunk)
 				chunk += ft_sqrt(stack_size_max(a));
@@ -58,7 +58,7 @@ static int ft_search_position(t_stack **b, int index)
 	} 
 	return (i);
 }
-static void ft_push_a_chunk(t_stack **a, t_stack **b)
+static void ft_push_a_chunk(t_stack **b)
 {
 	int i;
 	i = stack_size_max(b) - 1;
@@ -66,7 +66,7 @@ static void ft_push_a_chunk(t_stack **a, t_stack **b)
 	{
 		if((*b) -> index == i)
 		{
-			push_a(a,b);
+			push_a(&b);
 			i--;
 		}
 		else
@@ -79,13 +79,13 @@ static void ft_push_a_chunk(t_stack **a, t_stack **b)
 	}
 
 }
-void Chunk_based_sorting(t_stack **a, t_stack **b)
+void Chunk_based_sorting(t_data * data)
 {
     int chunk;
 
-    chunk = ft_sqrt(stack_size_max(a)) - 1;
+    chunk = ft_sqrt(stack_size_max(&data -> a)) - 1;
 	if(chunk < 1)
 		return;
-	ft_push_b_chunk(a,b,chunk);
-	ft_push_a_chunk(a,b);
+	ft_push_b_chunk(&data -> a, &data -> b,chunk);
+	ft_push_a_chunk(&data -> b);
 }

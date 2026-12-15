@@ -1,4 +1,4 @@
-#include "../push_swap.h"
+#include "push_swap.h"
 
 t_stack *ft_newlist(int content)
 {
@@ -40,17 +40,20 @@ void    ft_lstadd_back(t_stack **stack, t_stack *new)
     last->next = new;
     new->next = NULL;
 }
-int stack_len(t_stack **stack)
-{
-    int i;
-    t_stack * n;
 
-    i = 0;
-    n = *stack;
-    while (n)
-    {
-        n = (n)->next;
-        i++;
-    }
-    return (i);
+int	stack_len(t_stack **stack)
+{
+	t_stack	*current;
+	int		i;
+
+	if (!stack || !*stack)
+		return (0);
+	i = 0;
+	current = *stack;
+	while (current)
+	{
+		i++;
+		current = current->next;
+	}
+	return (i);
 }

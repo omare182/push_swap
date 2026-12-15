@@ -1,3 +1,4 @@
+
 NAME = push_swap
 
 CC = cc
@@ -11,7 +12,6 @@ SRCS = main.c \
        Operations/swap.c \
        mini_printf/printf.c \
        mini_printf/printf_utils.c \
-       arg/adaptive.c \
        arg/Chunk_based.c \
        arg/Radix_sort.c \
        arg/Selection_sort.c \
@@ -26,7 +26,8 @@ SRCS = main.c \
        utils/utilis.c \
        utils/utils_1.c \
        parsing/init_data.c \
-       ranking.c
+       ranking.c \
+       bench/bench.c
 
 OBJS = $(SRCS:.c=.o)
 
@@ -46,3 +47,4 @@ fclean: clean
 
 re: fclean
 	$(MAKE) all
+
