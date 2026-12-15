@@ -1,5 +1,16 @@
 #include "push_swap.h"
 
+size_t	ft_strlen(char const *s)
+{
+	size_t	i;
+
+	i = 0;
+	if (!s)
+		return (0);
+	while (s[i])
+		i++;
+	return (i);
+}
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*sub;

@@ -1,39 +1,58 @@
+
 #include "../push_swap.h"
 
-static int	swap(t_stack **s)
+static int	swap_stack(t_stack **stack)
 {
 	t_stack	*first;
 	t_stack	*second;
 
-	if (!s || !*s || !(*s)->next)
+	if (!stack || !*stack || !(*stack)->next)
 		return (0);
-	first = *s;
+	first = *stack;
 	second = first->next;
 	first->next = second->next;
 	second->next = first;
-	*s = second;
+	*stack = second;
 	return (1);
 }
 
-void	swap_a(t_stack **a)
+void	swap_a(t_data *data)
 {
-	if (swap(a))
+	if (!data)
+		return ;
+	if (swap_stack(&data->a))
+	{
 		write(1, "sa\n", 3);
+		data->bench.sa++;
+		data->bench.total++;
+	}
 }
 
-void	swap_b(t_stack **b)
+void	swap_b(t_data *data)
 {
-	if (swap(b))
+	if (!data)
+		return ;
+	if (swap_stack(&data->b))
+	{
 		write(1, "sb\n", 3);
+		data->bench.sb++;
+		data->bench.total++;
+	}
 }
 
-void	swap_ab(t_stack **a, t_stack **b)
+void	swap_ab(t_data *data)
 {
-	int	changed_a;
-	int	changed_b;
+	int	a;
+	int	b;
 
-	changed_a = swap(a);
-	changed_b = swap(b);
-	if (changed_a || changed_b)
+	if (!data)
+		return ;
+	a = swap_stack(&data->a);
+	b = swap_stack(&data->b);
+	if (a || b)
+	{
 		write(1, "ss\n", 3);
+		data->bench.ss++;
+		data->bench.total++;
+	}
 }

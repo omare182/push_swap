@@ -2,7 +2,9 @@
 
 int	parse_token(char *token, t_data *data, int *seen)
 {
-	if (is_flag(token))
+	if (!token)
+		return (0);
+	if (token[0] == '-' && token[1] == '-')
 		return (parse_flag(token, data, seen));
 	return (parse_number(token, data));
 }

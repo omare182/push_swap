@@ -1,3 +1,4 @@
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -90,30 +91,31 @@ void		free_data(t_data *data);
 
 /* ==================== SWAP OPERATIONS ==================== */
 
-void		swap_a(t_stack **a);
-void		swap_b(t_stack **b);
-void		swap_ab(t_stack **a, t_stack **b);
+void		swap_a(t_data *data);
+void		swap_b(t_data *data);
+void		swap_ab(t_data *data);
 
 /* ==================== PUSH OPERATIONS ==================== */
 
-void		push_a(t_stack **a, t_stack **b);
-void		push_b(t_stack **a, t_stack **b);
+void		push_a(t_data *data);
+void		push_b(t_data *data);
 
 /* ==================== ROTATE OPERATIONS ==================== */
 
-void		rotate_a(t_stack **a);
-void		rotate_b(t_stack **b);
-void		rotate_ab(t_stack **a, t_stack **b);
+void		rotate_a(t_data *data);
+void		rotate_b(t_data *data);
+void		rotate_ab(t_data *data);
 
 /* ==================== REVERSE ROTATE OPERATIONS ==================== */
 
-void		rrotate_a(t_stack **a);
-void		rrotate_b(t_stack **b);
-void		rrotate_ab(t_stack **a, t_stack **b);
+void		rrotate_a(t_data *data);
+void		rrotate_b(t_data *data);
+void		rrotate_ab(t_data *data);
 
 /* ==================== ALGORITHMS ==================== */
 
-void		selection_sort(t_stack **a, t_stack **b);
+void		selection_sort(t_data *data);
+void		ranking(t_stack **a);
 
 /* ==================== DISORDER ==================== */
 
@@ -121,18 +123,17 @@ double		calcule_desorder(t_stack **stack);
 
 /* ==================== FT_PRINTF ==================== */
 
-int			ft_printf(const char *format, ...);
-int			ft_processing(va_list list, int c);
-int			ft_putnbr(int n);
-int			ft_putnbr_unis(unsigned int n);
-int			ft_putchar(char c);
-int			ft_putstr(char *s);
+int			ft_printf(int fd, const char *str, ...);
+int			ft_processing(int fd, va_list list, int c);
+int			ft_putchar(char c, int fd);
+int			ft_putstr(char *s, int fd);
+int			ft_putnbr(int n, int fd);
+int			ft_putnbr_unis(unsigned int n, int fd);
+int			ft_print_float(double f, int fd);
 
-// ranking
-void    ranking(t_stack **a);
+/* ==================== BENCHMARK ==================== */
 
-void selection_sort(t_stack **a, t_stack **b);
+void		print_bench(t_data *data);
 
-void	init_data(t_data *data);
-
+size_t	ft_strlen(char const *s);
 #endif

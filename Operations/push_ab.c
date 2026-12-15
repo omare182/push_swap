@@ -1,4 +1,3 @@
-
 #include "../push_swap.h"
 
 static int	push_stack(t_stack **dst, t_stack **src)
@@ -7,19 +6,29 @@ static int	push_stack(t_stack **dst, t_stack **src)
 
 	if (!dst || !src || !*src)
 		return (0);
-    temp = *src;
-    *src = (*src)->next;
-    temp->next = *dst;
-    *dst = temp;
+	temp = *src;
+	*src = (*src)->next;
+	temp->next = *dst;
+	*dst = temp;
 	return (1);
 }
-void    push_a(t_stack **a , t_stack **b)
+
+void	push_a(t_data *data)
 {
-    if (push_stack(a, b))
-        write(1, "pa\n", 3);
+	if (push_stack(&data->a, &data->b))
+	{
+		write(1, "pa\n", 3);
+		data->bench.pa++;
+		data->bench.total++;
+	}
 }
-void    push_b(t_stack **a, t_stack **b)
+
+void	push_b(t_data *data)
 {
-    if (push_stack(b, a))
-        write(1, "pb\n", 3);
+	if (push_stack(&data->b, &data->a))
+	{
+		write(1, "pb\n", 3);
+		data->bench.pb++;
+		data->bench.total++;
+	}
 }

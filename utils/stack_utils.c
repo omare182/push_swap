@@ -40,16 +40,20 @@ void    ft_lstadd_back(t_stack **stack, t_stack *new)
     last->next = new;
     new->next = NULL;
 }
-int stack_len(t_stack **stack)
+
+int	stack_len(t_stack **stack)
 {
-    int i;
+	t_stack	*current;
+	int		i;
 
-    i = 0;
-
-    while (*stack)
-    {
-        *stack = (*stack)->next;
-        i++;
-    }
-    return (i);
+	if (!stack || !*stack)
+		return (0);
+	i = 0;
+	current = *stack;
+	while (current)
+	{
+		i++;
+		current = current->next;
+	}
+	return (i);
 }
