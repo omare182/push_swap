@@ -15,8 +15,8 @@ int parse_argument(char *arg, t_data *data, int *seen)
 	int i;
 
 	spl = ft_split(arg, ' ');
-	if (!spl)
-		return (ft_free_fun(spl), (0));
+	if (!spl || spl[0] == NULL)
+		return (free(spl), (0));
 	i = 0;
 	while (spl[i])
 	{

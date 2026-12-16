@@ -6,6 +6,7 @@ int parse_args(int ac,char **av, t_data *data)
     int seen;
 
     i = 1;
+
     while (i < ac)
     {
         seen = 0;

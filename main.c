@@ -17,11 +17,11 @@ int	main(int ac, char **av)
 	ranking(&data.a);
 	if (data.strategy == SIMPLE)
 		selection_sort(&data);
-	if (data.strategy == MEDIUM)
+	else if (data.strategy == MEDIUM)
 		Chunk_based_sorting(&data);
-	if (data.strategy == COMPLEX)
+	else if (data.strategy == COMPLEX)
 		radix_sort(&data);
-	if (data.strategy == ADAPTIVE)
+	else
 		adaptive_data(&data);
 	if (data.bench.enabled)
 		print_bench(&data);
