@@ -2,7 +2,7 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror 
 
 SRCS = main.c \
        desorder.c \
@@ -15,13 +15,13 @@ SRCS = main.c \
        arg/Chunk_based.c \
        arg/Radix_sort.c \
        arg/Selection_sort.c \
+       arg/adaptive.c \
        parsing/parse_args.c \
        parsing/parse_flags.c \
        parsing/parse_argument.c \
        parsing/parse_number.c \
        utils/stack_utils.c \
        utils/free_utils.c \
-       utils/error.c \
        utils/ft_split.c \
        utils/utilis.c \
        utils/utils_1.c \

@@ -149,5 +149,7 @@ int			ft_print_float(double f, int fd);
 
 void		print_bench(t_data *data);
 
+void adaptive_data(t_data * data);
+
 size_t	ft_strlen(char const *s);
 #endif

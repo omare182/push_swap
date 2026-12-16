@@ -36,7 +36,7 @@ void radix_sort(t_data * data)
             push_b(data);
         else
             rotate_a(data);
-        if (i + 1 == n )
+        if (i + 1 == n)
         {
             while (data -> b)
                push_a(data); 

@@ -21,6 +21,8 @@ int	main(int ac, char **av)
 		Chunk_based_sorting(&data);
 	if (data.strategy == COMPLEX)
 		radix_sort(&data);
+	if (data.strategy == ADAPTIVE)
+		adaptive_data(&data);
 	if (data.bench.enabled)
 		print_bench(&data);
 	free_data(&data);
