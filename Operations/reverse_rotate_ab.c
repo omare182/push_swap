@@ -1,33 +1,54 @@
+
 #include "../push_swap.h"
-void reverse_rotate_s(t_stack **a)
-{
-    t_stack *n;
-    t_stack *p;
 
-    if (!a || !*a || !(*a) -> next)
-        return;
-    p = *a;
-    while(p -> next -> next != NULL)
-        p = p -> next;
-    n = p -> next;
-    p -> next = NULL;
-    n -> next = *a;
-    *a = n;
+static int	reverse_rotate(t_stack **stack)
+{
+	t_stack	*last;
+	t_stack	*before_last;
+
+	if (!stack || !*stack || !(*stack)->next)
+		return (0);
+	before_last = *stack;
+	while (before_last->next->next)
+		before_last = before_last->next;
+	last = before_last->next;
+	before_last->next = NULL;
+	last->next = *stack;
+	*stack = last;
+	return (1);
 }
 
-void reverse_rotate_ab(t_stack **a, t_stack **b)
+void	rrotate_a(t_data *data)
 {
-    reverse_rotate_s(a);
-    reverse_rotate_s(b);
-    ft_printf("rrr\n");
+	if (reverse_rotate(&data->a))
+	{
+		write(1, "rra\n", 4);
+		data->bench.rra++;
+		data->bench.total++;
+	}
 }
-void reverse_rotate_a(t_stack **a)
+
+void	rrotate_b(t_data *data)
 {
-    reverse_rotate_s(a);
-    ft_printf("rra\n");
+	if (reverse_rotate(&data->b))
+	{
+		write(1, "rrb\n", 4);
+		data->bench.rrb++;
+		data->bench.total++;
+	}
 }
-void reverse_rotate_b(t_stack **b)
+
+void	rrotate_ab(t_data *data)
 {
-    reverse_rotate_s(b);
-    ft_printf("rrb\n");
+	int	a;
+	int	b;
+
+	a = reverse_rotate(&data->a);
+	b = reverse_rotate(&data->b);
+	if (a || b)
+	{
+		write(1, "rrr\n", 4);
+		data->bench.rrr++;
+		data->bench.total++;
+	}
 }

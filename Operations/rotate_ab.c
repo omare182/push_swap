@@ -1,34 +1,54 @@
+
 #include "../push_swap.h"
 
-void rotate(t_stack **a)
+static int	rotate(t_stack **stack)
 {
-	t_stack *n;
-	if(!a || !*a || !(*a) -> next)
-		return;
-	n = *a;
-	*a = (*a) -> next;
-	n -> next = NULL;
-	ft_lstlast(*a) -> next = n;
+	t_stack	*first;
+	t_stack	*last;
+
+	if (!stack || !*stack || !(*stack)->next)
+		return (0);
+	first = *stack;
+	*stack = (*stack)->next;
+	last = *stack;
+	while (last->next)
+		last = last->next;
+	last->next = first;
+	first->next = NULL;
+	return (1);
 }
 
-void rotate_ab(t_stack **a, t_stack **b)
+void	rotate_a(t_data *data)
 {
-
-	if(a && *a && (*a) -> next)
-		rotate(a);
-	if(b && *b && (*b) -> next)	
-		rotate(b);
-    ft_printf("rr\n");
+	if (rotate(&data->a))
+	{
+		write(1, "ra\n", 3);
+		data->bench.ra++;
+		data->bench.total++;
+	}
 }
 
-void rotate_a(t_stack **a)
+void	rotate_b(t_data *data)
 {
-	rotate(a);
-    ft_printf("ra\n");
+	if (rotate(&data->b))
+	{
+		write(1, "rb\n", 3);
+		data->bench.rb++;
+		data->bench.total++;
+	}
 }
 
-void rotate_b(t_stack **b)
+void	rotate_ab(t_data *data)
 {
-	rotate(b);
-    ft_printf("rb\n");
+	int	a;
+	int	b;
+
+	a = rotate(&data->a);
+	b = rotate(&data->b);
+	if (a || b)
+	{
+		write(1, "rr\n", 3);
+		data->bench.rr++;
+		data->bench.total++;
+	}
 }
