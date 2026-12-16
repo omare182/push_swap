@@ -61,3 +61,27 @@ int	ft_strncmp(char *s1, char *s2, size_t n)
 	}
 	return (0);
 }
+void	move_to_tope(t_data *data, int index)
+{
+	t_stack	*current;
+	int		pos;
+	int		size;
+
+	current = data->a;
+	pos = 0;
+	size = stack_len(&data->a);
+	while (current && current->index != index)
+	{
+		current = current->next;
+		pos++;
+	}
+	if (!current)
+		return ;
+	while (data->a->index != index)
+	{
+		if (pos <= size / 2)
+			rotate_a(data);
+		else
+			rrotate_a(data);
+	}
+}

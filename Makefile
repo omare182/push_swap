@@ -2,7 +2,8 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -g -O0
+CPPFLAGS = -I.
 
 SRCS = main.c \
        desorder.c \
@@ -23,8 +24,9 @@ SRCS = main.c \
        utils/free_utils.c \
        utils/error.c \
        utils/ft_split.c \
-       utils/utilis.c \
+       utils/utils.c \
        utils/utils_1.c \
+       utils/utils_2.c \
        parsing/init_data.c \
        ranking.c \
        bench/bench.c
@@ -37,7 +39,7 @@ $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 %.o: %.c push_swap.h
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
@@ -47,4 +49,3 @@ fclean: clean
 
 re: fclean
 	$(MAKE) all
-
