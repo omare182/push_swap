@@ -1,22 +1,29 @@
 #include "../push_swap.h"
 
-static int set_strategy(char *str, t_data *data)
+static int	set_strategy(char *str, t_data *data, int *seen)
 {
+	t_strategy	strategy;
 
 	if (ft_strncmp(str, "--simple", 9) == 0)
-		data->strategy = SIMPLE;
+		strategy = SIMPLE;
 	else if (ft_strncmp(str, "--medium", 9) == 0)
-		data->strategy = MEDIUM;
+		strategy = MEDIUM;
 	else if (ft_strncmp(str, "--complex", 10) == 0)
-		data->strategy = COMPLEX;
+		strategy = COMPLEX;
 	else if (ft_strncmp(str, "--adaptive", 11) == 0)
-		data->strategy = ADAPTIVE;
+		strategy = ADAPTIVE;
 	else
 		return (0);
-    return (1);
+	if (!*seen || data->strategy != ADAPTIVE)
+		data->strategy = strategy;
+	*seen = 1;
+	return (1);
 }
+
 int	parse_flag(char *str, t_data *data, int *seen)
 {
+	if (!str || !data || !seen)
+		return (0);
 	if (ft_strncmp(str, "--bench", 8) == 0)
 	{
 		if (data->bench.enabled)
@@ -24,10 +31,5 @@ int	parse_flag(char *str, t_data *data, int *seen)
 		data->bench.enabled = 1;
 		return (1);
 	}
-	if (*seen)
-		return (0);
-	if (!set_strategy(str, data))
-		return (0);
-	*seen = 1;
-	return (1);
+	return (set_strategy(str, data, seen));
 }
