@@ -27,7 +27,7 @@ void radix_sort(t_data * data)
     int bit_max;
 
     bit_max = max_bit_index(&data -> a);
-    n = stack_size_max(&data -> a);
+    n = stack_size_max(data);
     i = 0;
     bit = 0;
     while (i < n && bit < bit_max)

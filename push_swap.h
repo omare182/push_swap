@@ -122,7 +122,7 @@ void selection_sort(t_data * data);
 /* ==================== CHUNK ==================== */
 
 void Chunk_based_sorting(t_data * data);
-int stack_size_max(t_stack **a);
+int stack_size_max(t_data *data);
 
 /* ==================== RADIX ==================== */
 

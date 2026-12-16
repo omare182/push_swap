@@ -1,91 +1,102 @@
+
 #include "../push_swap.h"
 
- int stack_size_max(t_stack **a)
+int stack_size_max(t_data *data)
 {
-	    int chunk;
+    int     size;
     t_stack *n;
 
-    n = *a;
-    chunk = 0;
-    while(n)
+    n = data->a;
+    size = 0;
+    while (n)
     {
-        chunk++;
-        n = n -> next;
+        size++;
+        n = n->next;
     }
-    return (chunk);
+    return (size);
 }
-static int ft_sqrt(int chunk)
+
+static int ft_sqrt(int size)
 {
     int i;
 
     i = 0;
-    while(i * i < chunk)
+    while (i * i < size)
         i++;
     return (i);
 }
 
-static void ft_push_b_chunk(t_stack **a, t_stack **b, int chunk)
+static void ft_push_b_chunk(t_data *data, int chunk)
 {
-	int i;
+    int i;
+    int limit;
 
-	i = 0;
-    while(*a)
-	{
-		if((*a) -> index < chunk)
-		{
-			push_b(&a);
-			i++;
-			if (i == chunk)
-				chunk += ft_sqrt(stack_size_max(a));
-		}
-		else
-			rotate_a(a);
-	}
+    i = 0;
+    limit = chunk;
+    while (data->a)
+    {
+        if (data->a->index < limit)
+        {
+            push_b(data);
+            i++;
+            if (i == limit)
+                limit += chunk;
+        }
+        else
+            rotate_a(data);
+    }
 }
+
 static int ft_search_position(t_stack **b, int index)
 {
-	t_stack *n;
-	int i;
+    t_stack *n;
+    int     i;
 
-	i = 0;
-	n = *b;
-	while(n)
-	{
-		if(n -> index == index)
-			return (i);
-		i++;
-		n = n -> next;
-	} 
-	return (i);
+    i = 0;
+    n = *b;
+    while (n)
+    {
+        if (n->index == index)
+            return (i);
+        i++;
+        n = n->next;
+    }
+    return (-1);
 }
-static void ft_push_a_chunk(t_stack **b)
+
+static void ft_push_a_chunk(t_data *data, int size)
 {
-	int i;
-	i = stack_size_max(b) - 1;
-	while(*b)
-	{
-		if((*b) -> index == i)
-		{
-			push_a(&b);
-			i--;
-		}
-		else
-		{
-			if(ft_search_position(b,i) <= i / 2)
-				rotate_b(b);
-			else
-				rrotate_b(b);
-		}	
-	}
+    int i;
+    int position;
 
+    i = size - 1;
+    while (data->b)
+    {
+        position = ft_search_position(&data->b, i);
+        if (position == -1)
+            return;
+        if (position == 0)
+        {
+            push_a(data);
+            i--;
+            size--;
+        }
+        else if (position <= size / 2)
+            rotate_b(data);
+        else
+            rrotate_b(data);
+    }
 }
-void Chunk_based_sorting(t_data * data)
+
+void Chunk_based_sorting(t_data *data)
 {
     int chunk;
+    int size;
 
-    chunk = ft_sqrt(stack_size_max(&data -> a)) - 1;
-	if(chunk < 1)
-		return;
-	ft_push_b_chunk(&data -> a, &data -> b,chunk);
-	ft_push_a_chunk(&data -> b);
+    size = stack_size_max(data);
+    if (size <= 1)
+        return;
+    chunk = ft_sqrt(size);
+    ft_push_b_chunk(data, chunk);
+    ft_push_a_chunk(data, size);
 }
