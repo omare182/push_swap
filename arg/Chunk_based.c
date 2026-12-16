@@ -1,21 +1,6 @@
 
 #include "../push_swap.h"
 
-int stack_size_max(t_data *data)
-{
-    int     size;
-    t_stack *n;
-
-    n = data->a;
-    size = 0;
-    while (n)
-    {
-        size++;
-        n = n->next;
-    }
-    return (size);
-}
-
 static int ft_sqrt(int size)
 {
     int i;
@@ -96,6 +81,10 @@ void Chunk_based_sorting(t_data *data)
     size = stack_size_max(data);
     if (size <= 1)
         return;
+    else if (size == 3)
+        return (sort_three(data));
+    else if (size > 3 && size <= 5)
+        return (sort_five(data));
     chunk = ft_sqrt(size);
     ft_push_b_chunk(data, chunk);
     ft_push_a_chunk(data, size);

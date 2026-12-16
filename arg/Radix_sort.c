@@ -19,6 +19,7 @@ static int max_bit_index(t_stack **a)
         i++;
     return (i);
 }
+
 void radix_sort(t_data * data)
 {
     int bit;
@@ -30,6 +31,10 @@ void radix_sort(t_data * data)
     n = stack_size_max(data);
     i = 0;
     bit = 0;
+    if (stack_len(&data->a) == 3)
+        return (sort_three(data));
+    else if (stack_len(&data->a) <= 5)
+        return (sort_five(data));
     while (i < n && bit < bit_max)
     {
         if((data -> a -> index >> bit & 1) == 0)

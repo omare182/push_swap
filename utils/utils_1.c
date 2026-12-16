@@ -36,3 +36,33 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	sub[i] = '\0';
 	return (sub);
 }
+int stack_size_max(t_data *data)
+{
+    int     size;
+    t_stack *n;
+
+    n = data->a;
+    size = 0;
+    while (n)
+    {
+        size++;
+        n = n->next;
+    }
+    return (size);
+}
+void	sort_three(t_data *data)
+{
+	int first;
+	int second;
+	int third;
+
+	first = data->a->index;
+	second = data->a->next->index;
+	third = data->a->next->next->index;
+	if (first > second && first > third)
+		rotate_a(data);
+	else if (second > first && second > third)
+		rrotate_a(data);
+	if (data->a->index > data->a->next->index)
+		swap_a(data);
+}
