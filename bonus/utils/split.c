@@ -1,4 +1,4 @@
-#include "../push_swap_bonus.h"
+#include "../checker_bonus.h"
 
 static int	ft_count_words(char *s, char c)
 {

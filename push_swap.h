@@ -49,6 +49,7 @@ typedef struct s_data
 	t_strategy	selected;
 	double		disorder;
 	t_bench		bench;
+	int			silent;
 }	t_data;
 
 /* ==================== INITIALIZATION ==================== */
