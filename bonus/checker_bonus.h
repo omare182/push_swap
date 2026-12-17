@@ -61,13 +61,14 @@ void	rrotate_b_bonus(t_checker *checker);
 void	rrotate_ab_bonus(t_checker *checker);
 
 void	free_checker(t_checker *checker);
-void    init_chacker(t_checker *checker);
+void    init_checker(t_checker *checker);
 
 char	*get_next_line(int fd);
 char	*extract_line(char *stash);
 char	*update_stash(char *stash);
 char	*ft_strjoin(char *s1, char *s2);
 int read_instruction(t_checker *checker);
-
+int		is_sorted(t_stack *stack);
+void	check_result(t_checker *checker);
 int excute_instruction(char *line, t_checker *checker);
 #endif
