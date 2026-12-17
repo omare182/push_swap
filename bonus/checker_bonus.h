@@ -12,7 +12,7 @@
 # include <stdlib.h>
 # include <limits.h>
 # include <stdarg.h>
-
+# include <stdint.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
@@ -47,7 +47,7 @@ char	**ft_split(char *str, char c);
 size_t	ft_strlen(const char *str);
 int		ft_strncmp(char *s1, char *s2, size_t n);
 void	ft_free_fun(char **spl);
-
+char	*ft_substr(char const *s, unsigned int start, size_t len);
 /* ==================== SWAP OPERATIONS ==================== */
 
 void	swap_a_bonus(t_checker *checker);
@@ -63,13 +63,44 @@ void	rrotate_b_bonus(t_checker *checker);
 void	rrotate_ab_bonus(t_checker *checker);
 
 void	free_checker(t_checker *checker);
-void    init_chacker(t_checker *checker);
+void    init_checker(t_checker *checker);
 
 char	*get_next_line(int fd);
 char	*extract_line(char *stash);
 char	*update_stash(char *stash);
 char	*ft_strjoin(char *s1, char *s2);
 int read_instruction(t_checker *checker);
-
+int		is_sorted(t_stack *stack);
+void	check_result(t_checker *checker);
 int excute_instruction(char *line, t_checker *checker);
+
+
+
+void    init_chacker(t_checker *checker);
+
+/* ==================== GET_NEXT_LINE ==================== */
+
+char	*ft_strdup(const char *s);
+char	*ft_strchr(const char *s, int c);
+size_t	ft_strlen(const char *s);
+char	*ft_strjoin(char *s1, char *s2);
+char	*get_next_line(int fd);
+
+
+
+/* ==================== FT_PRINTF ==================== */
+
+int			ft_printf(int fd, const char *str, ...);
+int			ft_processing(int fd, va_list list, int c);
+int			ft_putchar(char c, int fd);
+int			ft_putstr(char *s, int fd);
+int			ft_putnbr(int n, int fd);
+int			ft_putnbr_unis(unsigned int n, int fd);
+int			ft_print_float(double f, int fd);
+
+
+
+
+
+
 #endif

@@ -148,7 +148,7 @@ int			ft_print_float(double f, int fd);
 
 /* ==================== BENCHMARK ==================== */
 
-void		print_bench(t_data *data);
+void	print_bench(t_data *data);
 void	sort_three(t_data *data);
 void	sort_five(t_data *data);
 void	move_to_tope(t_data *data, int index);

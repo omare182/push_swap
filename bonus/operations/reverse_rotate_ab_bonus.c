@@ -18,17 +18,17 @@ static int	reverse_rotate(t_stack **stack)
 	return (1);
 }
 
-void	rrotate_a(t_checker *data)
+void	rrotate_a_bonus(t_checker *data)
 {
 	reverse_rotate(&data->a);
 }
 
-void	rrotate_b(t_checker *data)
+void	rrotate_b_bonus(t_checker *data)
 {
 	reverse_rotate(&data->b);
 }
 
-void	rrotate_ab(t_checker *data)
+void	rrotate_ab_bonus(t_checker *data)
 {
 	reverse_rotate(&data->a);
 	reverse_rotate(&data->b);

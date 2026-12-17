@@ -16,21 +16,21 @@ static int	swap_stack(t_stack **stack)
 	return (1);
 }
 
-void	swap_a(t_checker *data)
+void	swap_a_bonus(t_checker *data)
 {
 	if (!data)
 		return ;
 	swap_stack(&data->a);
 }
 
-void	swap_b(t_checker *data)
+void	swap_b_bonus(t_checker *data)
 {
 	if (!data)
 		return ;
 	swap_stack(&data->b);
 }
 
-void	swap_ab(t_checker *data)
+void	swap_ab_bonus(t_checker *data)
 {
 	swap_stack(&data->a);
 	swap_stack(&data->b);

@@ -13,7 +13,7 @@ static int	execute_reverse(char *line, t_checker *checker)
 	return (1);
 }
 
-int	execute_instruction(char *line, t_checker *checker)
+int	excute_instruction(char *line, t_checker *checker)
 {
 	if (ft_strncmp(line, "pa\n", 4) == 0)
 		push_a_bonus(checker);
