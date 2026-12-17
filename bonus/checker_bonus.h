@@ -11,8 +11,10 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
-#include <stdarg.h>
-#include <stdint.h>
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
 
 typedef struct s_stack
 {
@@ -46,51 +48,26 @@ void	ft_free_fun(char **spl);
 
 /* ==================== SWAP OPERATIONS ==================== */
 
-void		swap_a(t_checker *data);
-void		swap_b(t_checker *data);
-void		swap_ab(t_checker *data);
+void	swap_a_bonus(t_checker *checker);
+void	swap_b_bonus(t_checker *checker);
+void	swap_ab_bonus(t_checker *checker);
+void	push_a_bonus(t_checker *checker);
+void	push_b_bonus(t_checker *checker);
+void	rotate_a_bonus(t_checker *checker);
+void	rotate_b_bonus(t_checker *checker);
+void	rotate_ab_bonus(t_checker *checker);
+void	rrotate_a_bonus(t_checker *checker);
+void	rrotate_b_bonus(t_checker *checker);
+void	rrotate_ab_bonus(t_checker *checker);
 
-/* ==================== PUSH OPERATIONS ==================== */
+void	free_checker(t_checker *checker);
+void    init_chacker(t_checker *checker);
 
-void		push_a(t_checker *data);
-void		push_b(t_checker *data);
-
-/* ==================== ROTATE OPERATIONS ==================== */
-
-void		rotate_a(t_checker *data);
-void		rotate_b(t_checker *data);
-void		rotate_ab(t_checker *data);
-
-/* ==================== REVERSE ROTATE OPERATIONS ==================== */
-
-void		rrotate_a(t_checker *data);
-void		rrotate_b(t_checker *data);
-void		rrotate_ab(t_checker *data);
-
-
-
-
-
-
-/* ==================== GET_NEXT_LINE ==================== */
-char	*ft_strdup(const char *s);
-char	*ft_strchr(const char *s, int c);
-char	*ft_strjoin(char *s1, char *s2);
 char	*get_next_line(int fd);
+char	*extract_line(char *stash);
+char	*update_stash(char *stash);
+char	*ft_strjoin(char *s1, char *s2);
+int read_instruction(t_checker *checker);
 
-/* ==================== FT_PRINTF ==================== */
-
-int			ft_printf(int fd, const char *str, ...);
-int			ft_processing(int fd, va_list list, int c);
-int			ft_putchar(char c, int fd);
-int			ft_putstr(char *s, int fd);
-int			ft_putnbr(int n, int fd);
-int			ft_putnbr_unis(unsigned int n, int fd);
-int			ft_print_float(double f, int fd);
-
-
-void check_check(t_checker * data);
-int check_num_a(t_checker * data);
-void	free_data(t_checker *data);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
+int excute_instruction(char *line, t_checker *checker);
 #endif
