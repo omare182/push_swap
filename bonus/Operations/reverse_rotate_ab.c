@@ -20,7 +20,6 @@ static int	reverse_rotate(t_stack **stack)
 void	rrotate_a(t_checker *data)
 {
 	reverse_rotate(&data->a);
-
 }
 
 void	rrotate_b(t_checker *data)

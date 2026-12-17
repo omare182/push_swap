@@ -3,8 +3,9 @@
 int main(int ac, char **av)
 {
     t_checker data;
-    	if (ac == 1)
+	if (ac == 1)
 		return (0);
+	init_chacker(&data);
 	if (!parse_checker_args(ac, av, &data))
 	{
 		free_data(&data);
@@ -24,6 +25,6 @@ int main(int ac, char **av)
 		write(2, "OK\n", 3);
 		return (1);
 	}
+	free_checker(&data);
 	return (0);
-
 }
