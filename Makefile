@@ -2,8 +2,7 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g -O0
-CPPFLAGS = -I.
+CFLAGS = -Wall -Wextra -Werror
 
 SRCS = main.c \
        desorder.c \
@@ -39,7 +38,7 @@ $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 %.o: %.c push_swap.h
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS)  -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
