@@ -14,7 +14,7 @@
 
 void	adaptive_data(t_data *data)
 {
-	if (data->disorder < 0.2)
+	if (data->disorder > 0.0 && data->disorder < 0.2)
 	{
 		data->selected = SIMPLE;
 		selection_sort(data);
