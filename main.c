@@ -20,12 +20,10 @@ int	main(int ac, char **av)
 		return (0);
 	init_data(&data);
 	if (!parse_args(ac, av, &data))
-	{
-		free_data(&data);
-		write(2, "Error\n", 6);
-		return (1);
-	}
+		return (free_data(&data), write(2, "Error\n", 6), 1);
 	data.disorder = calcule_desorder(&data.a);
+	if (data.disorder == 0.0)
+		return (0);
 	ranking(&data.a);
 	if (data.strategy == SIMPLE)
 		selection_sort(&data);
