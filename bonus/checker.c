@@ -6,7 +6,8 @@ int	main(int ac, char **av)
 	if (ac == 1)
 		return (0);
 	init_chacker(&data);
-	if (!parse_checker_args(ac, av, &data))
+	if (!parse_checker_args(ac, av, &data)
+		|| !read_instruction(&data))
 	{
 		free_checker(&data);
 		write(2, "Error\n", 6);
