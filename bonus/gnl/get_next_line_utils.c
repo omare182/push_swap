@@ -12,9 +12,9 @@
 
 #include "../checker_bonus.h"
 
-int	ft_strlen(char *str)
+size_t	ft_strlen(const char *str)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	if (!str)
@@ -26,10 +26,10 @@ int	ft_strlen(char *str)
 
 char	*ft_strjoin(char *s1, char *s2)
 {
-	int		size_s1;
-	int		size_s2;
+	size_t	size_s1;
+	size_t	size_s2;
 	char	*results;
-	int		i;
+	size_t	i;
 
 	size_s1 = ft_strlen(s1);
 	size_s2 = ft_strlen(s2);

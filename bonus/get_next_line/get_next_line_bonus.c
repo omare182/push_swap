@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_bonus.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: omel-kas <omel-kas@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/17 01:50:28 by omel-kas          #+#    #+#             */
+/*   Updated: 2026/12/18 15:57:09 by aziati           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../checker_bonus.h"
 
 static char	*ft_newl(char *s)
@@ -76,8 +88,8 @@ char	*get_next_line(int fd)
 	static char	*line[1024];
 	char		*str;
 
-	if (fd < 0 || BUFFER_SIZE <= 0
-		|| (size_t)BUFFER_SIZE > (SIZE_MAX - 1) || fd >= 1024)
+	if (fd < 0 || BUFFER_SIZE <= 0 || (size_t)BUFFER_SIZE > (SIZE_MAX - 1)
+		|| fd >= 1024)
 		return (NULL);
 	line[fd] = ft_read(line[fd], fd);
 	if (!line[fd])

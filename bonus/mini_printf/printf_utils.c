@@ -1,10 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   printf_utils.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: omel-kas <omel-kas@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 18:08:27 by omel-kas          #+#    #+#             */
+/*   Updated: 2026/12/18 15:57:09 by aziati           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../checker_bonus.h"
 
-int ft_putchar(char c, int fd)
+int	ft_putchar(char c, int fd)
 {
-    write(fd, &c , 1);
-    return (1);
+	write(fd, &c, 1);
+	return (1);
 }
+
 int	ft_putstr(char *s, int fd)
 {
 	int	i;
@@ -37,6 +50,7 @@ int	ft_putnbr(int n, int fd)
 	count += ft_putchar(n % 10 + '0', fd);
 	return (count);
 }
+
 int	ft_putnbr_unis(unsigned int n, int fd)
 {
 	int	count;
@@ -47,4 +61,3 @@ int	ft_putnbr_unis(unsigned int n, int fd)
 	count += ft_putchar(n % 10 + '0', fd);
 	return (count);
 }
-

@@ -12,18 +12,20 @@
 
 #include "../checker_bonus.h"
 
-int	ft_strchr(char *str, char c)
+char	*ft_strchr(const char *str, int c)
 {
 	int	i;
 
 	i = 0;
 	while (str[i])
 	{
-		if (str[i] == c)
-			return (1);
+		if (str[i] == (char)c)
+			return ((char *)(str + i));
 		i++;
 	}
-	return (0);
+	if ((char)c == '\0')
+		return ((char *)(str + i));
+	return (NULL);
 }
 
 char	*extract_line(char *stash)

@@ -13,15 +13,15 @@ HEADER_BONUS = bonus/checker_bonus.h
 SRCS = main.c \
        desorder.c \
        ranking.c \
-       Operations/push_ab.c \
-       Operations/reverse_rotate_ab.c \
-       Operations/rotate_ab.c \
-       Operations/swap.c \
+       operations/push_ab.c \
+       operations/reverse_rotate_ab.c \
+       operations/rotate_ab.c \
+       operations/swap.c \
        mini_printf/printf.c \
        mini_printf/printf_utils.c \
-       arg/Chunk_based.c \
-       arg/Radix_sort.c \
-       arg/Selection_sort.c \
+       arg/chunk_based.c \
+       arg/radix_sort.c \
+       arg/selection_sort.c \
        arg/adaptive.c \
        parsing/parse_args.c \
        parsing/parse_flags.c \

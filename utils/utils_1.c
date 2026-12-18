@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils_1.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aziati <aziati@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/14 12:50:28 by aziati            #+#    #+#             */
+/*   Updated: 2026/12/18 15:57:10 by aziati           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../push_swap.h"
 
 size_t	ft_strlen(char const *s)
@@ -11,6 +23,7 @@ size_t	ft_strlen(char const *s)
 		i++;
 	return (i);
 }
+
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*sub;
@@ -36,25 +49,27 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	sub[i] = '\0';
 	return (sub);
 }
-int stack_size_max(t_data *data)
-{
-    int     size;
-    t_stack *n;
 
-    n = data->a;
-    size = 0;
-    while (n)
-    {
-        size++;
-        n = n->next;
-    }
-    return (size);
+int	stack_size_max(t_data *data)
+{
+	int		size;
+	t_stack	*n;
+
+	n = data->a;
+	size = 0;
+	while (n)
+	{
+		size++;
+		n = n->next;
+	}
+	return (size);
 }
+
 void	sort_three(t_data *data)
 {
-	int first;
-	int second;
-	int third;
+	int	first;
+	int	second;
+	int	third;
 
 	first = data->a->index;
 	second = data->a->next->index;

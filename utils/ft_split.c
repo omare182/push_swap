@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aziati <aziati@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/11 11:01:06 by aziati            #+#    #+#             */
+/*   Updated: 2026/12/18 15:57:10 by aziati           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../push_swap.h"
 
 static int	ft_count_words(char *s, char c)
@@ -48,7 +60,7 @@ char	**ft_split(char *s, char c)
 
 	if (!s)
 		return (NULL);
-	p = malloc (((ft_count_words(s, c) + 1) * sizeof(char *)));
+	p = malloc(((ft_count_words(s, c) + 1) * sizeof(char *)));
 	if (!p)
 		return (NULL);
 	i = 0;

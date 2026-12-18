@@ -1,45 +1,59 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aziati <aziati@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 11:54:41 by aziati            #+#    #+#             */
+/*   Updated: 2026/12/18 15:57:10 by aziati           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../checker_bonus.h"
 
-t_stack *ft_newlist(int content)
+t_stack	*ft_newlist(int content)
 {
-    t_stack *a;
+	t_stack	*a;
 
-    a = malloc(sizeof(t_stack));
-    if (!a)
-        return (NULL);
-    a->value = content;
-    a->next = NULL;
-    return (a);
+	a = malloc(sizeof(t_stack));
+	if (!a)
+		return (NULL);
+	a->value = content;
+	a->next = NULL;
+	return (a);
 }
-t_stack *ft_lstlast(t_stack *lst)
+
+t_stack	*ft_lstlast(t_stack *lst)
 {
+	t_stack	*last;
 
-    t_stack *last;
-
-    if (!lst)
-        return (NULL);
-    last = lst;
-    while (last->next)
-        last = last->next;
-    return (last);
+	if (!lst)
+		return (NULL);
+	last = lst;
+	while (last->next)
+		last = last->next;
+	return (last);
 }
-void    ft_lstadd_back(t_stack **stack, t_stack *new)
+
+void	ft_lstadd_back(t_stack **stack, t_stack *new)
 {
-    t_stack *last;
+	t_stack	*last;
 
-    if (!stack ||!new)
-        return ;
-    if (!*stack)
-    {
-        *stack = new;
-        return ;
-    }
-    last = ft_lstlast(*stack);
-    if (!last)
-        return ;
-    last->next = new;
-    new->next = NULL;
+	if (!stack || !new)
+		return ;
+	if (!*stack)
+	{
+		*stack = new;
+		return ;
+	}
+	last = ft_lstlast(*stack);
+	if (!last)
+		return ;
+	last->next = new;
+	new->next = NULL;
 }
+
 int	ft_strncmp(char *s1, char *s2, size_t n)
 {
 	size_t	i;
@@ -53,6 +67,7 @@ int	ft_strncmp(char *s1, char *s2, size_t n)
 	}
 	return (0);
 }
+
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*sub;

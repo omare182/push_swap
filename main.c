@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: omel-kas <omel-kas@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 16:31:28 by omel-kas          #+#    #+#             */
+/*   Updated: 2026/12/18 15:57:10 by aziati           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	main(int ac, char **av)
@@ -18,7 +30,7 @@ int	main(int ac, char **av)
 	if (data.strategy == SIMPLE)
 		selection_sort(&data);
 	else if (data.strategy == MEDIUM)
-		Chunk_based_sorting(&data);
+		chunk_based_sorting(&data);
 	else if (data.strategy == COMPLEX)
 		radix_sort(&data);
 	else

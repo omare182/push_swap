@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   printf.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: omel-kas <omel-kas@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 18:08:27 by omel-kas          #+#    #+#             */
+/*   Updated: 2026/12/18 15:57:09 by aziati           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../checker_bonus.h"
 
 int	ft_processing(int fd, va_list list, int c)
@@ -19,6 +31,7 @@ int	ft_processing(int fd, va_list list, int c)
 		count = ft_print_float(va_arg(list, double), fd);
 	return (count);
 }
+
 int	ft_print_float(double f, int fd)
 {
 	int	scaled;
@@ -36,6 +49,7 @@ int	ft_print_float(double f, int fd)
 	count += ft_putnbr(decimal, fd);
 	return (count);
 }
+
 int	ft_printf(int fd, const char *str, ...)
 {
 	int		i;
