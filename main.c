@@ -23,7 +23,7 @@ int	main(int ac, char **av)
 		return (free_data(&data), write(2, "Error\n", 6), 1);
 	data.disorder = calcule_desorder(&data.a);
 	if (data.disorder == 0.0)
-		return (0);
+		return (free_data(&data),0);
 	ranking(&data.a);
 	if (data.strategy == SIMPLE)
 		selection_sort(&data);

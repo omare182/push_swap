@@ -38,24 +38,24 @@ SRCS = main.c \
 
 # Bonus
 
-BONUS_SRCS = bonus/checker.c \
-             bonus/get_next_line/get_next_line_bonus.c \
-             bonus/get_next_line/get_next_line_utils_bonus.c \
-             bonus/operations/push_ab_bonus.c \
-             bonus/operations/reverse_rotate_ab_bonus.c \
-             bonus/operations/rotate_ab_bonus.c \
-             bonus/operations/swap_bonus.c \
-             bonus/parsing/pars_args_bonus.c \
-             bonus/parsing/parse_checker_argument_bonus.c \
-             bonus/parsing/init_checker.c \
-             bonus/instruction/check_result_bonus.c \
-             bonus/instruction/excute_instruction.c \
-             bonus/instruction/read_instruction.c \
-             bonus/utils/stack_utils.c \
-             bonus/utils/parse_number_bonus.c \
-             bonus/utils/split.c \
-             bonus/utils/free_utils.c \
-             bonus/utils/is_sorted.c
+BONUS_SRCS = bonus/main_bonus.c \
+             bonus/gnl_bonus/get_next_line.c \
+             bonus/gnl_bonus/get_next_line_utils.c \
+             bonus/operations_bonus/push_ab_bonus.c \
+             bonus/operations_bonus/reverse_rotate_ab_bonus.c \
+             bonus/operations_bonus/rotate_ab_bonus.c \
+             bonus/operations_bonus/swap_bonus.c \
+             bonus/parsing_bonus/pars_args_bonus.c \
+             bonus/parsing_bonus/parse_checker_argument_bonus.c \
+             bonus/parsing_bonus/init_checker.c \
+             bonus/instruction_bonus/check_result_bonus.c \
+             bonus/instruction_bonus/excute_instruction.c \
+             bonus/instruction_bonus/read_instruction.c \
+             bonus/utils_bonus/stack_utils.c \
+             bonus/utils_bonus/parse_number_bonus.c \
+             bonus/utils_bonus/split.c \
+             bonus/utils_bonus/free_utils.c \
+             bonus/utils_bonus/is_sorted.c
 
 OBJS = $(SRCS:.c=.o)
 OBJS_BONUS = $(BONUS_SRCS:.c=.o)
