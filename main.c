@@ -22,14 +22,12 @@ int	main(int ac, char **av)
 	if (!parse_args(ac, av, &data))
 		return (free_data(&data), write(2, "Error\n", 6), 1);
 	data.disorder = calcule_desorder(&data.a);
-	if (data.disorder == 0.0)
-		return (free_data(&data),0);
 	ranking(&data.a);
-	if (data.strategy == SIMPLE)
+	if (data.strategy == SIMPLE && data.disorder > 0)
 		selection_sort(&data);
-	else if (data.strategy == MEDIUM)
+	else if (data.strategy == MEDIUM && data.disorder > 0)
 		chunk_based_sorting(&data);
-	else if (data.strategy == COMPLEX)
+	else if (data.strategy == COMPLEX && data.disorder > 0)
 		radix_sort(&data);
 	else
 		adaptive_data(&data);
