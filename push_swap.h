@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: omel-kas <omel-kas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aziati <aziati@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:31:28 by omel-kas          #+#    #+#             */
-/*   Updated: 2026/12/18 15:57:10 by aziati           ###   ########.fr       */
+/*   Updated: 2026/12/30 19:42:20 by aziati           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,6 @@ typedef struct s_data
 	t_strategy		selected;
 	double			disorder;
 	t_bench			bench;
-	int				silent;
 }					t_data;
 
 /* ==================== INITIALIZATION ==================== */
