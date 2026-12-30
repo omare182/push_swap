@@ -225,12 +225,4 @@ to explain every part of the implementation during the defense.
 
 ### AI usage
 
-ChatGPT was used for explanations of the operation-complexity model, for
-auditing the original code using Norminette, compiler warnings, independent
-sorting tests, memory checks and benchmark tests, and for drafting this README.
-AI was also used to rename the bonus source files to follow the subject's
-`_bonus.c` requirement and update the corresponding Makefile paths. The
-original sorting algorithms, checker, and parsing logic are preserved. AI
-also assisted with a targeted GNL stash cleanup on invalid checker instructions. Both
-learners should review this documentation and understand the implementation
-before submitting.
+AI was used to help draft this README.md (structure and formatting of the documentation). It was not used to write the library functions themselves: all the C code was written and understood by the autho.

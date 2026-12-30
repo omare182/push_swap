@@ -3,23 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   checker_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: omel-kas <omel-kas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aziati <aziati@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:51:55 by omel-kas          #+#    #+#             */
-/*   Updated: 2026/12/18 15:57:09 by aziati           ###   ########.fr       */
+/*   Updated: 2026/12/30 21:58:25 by aziati           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CHECKER_BONUS_H
 # define CHECKER_BONUS_H
 
-# ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 42
-# endif
-
 # include <limits.h>
 # include <stdarg.h>
-# include <stdint.h>
 # include <stdlib.h>
 # include <unistd.h>
 

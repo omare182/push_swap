@@ -15,7 +15,17 @@
 void	selection_sort(t_data *data)
 {
 	int	i;
+	int	size;
 
+	size = stack_len(&data->a);
+	if (size <= 1)
+		return ;
+	if (size == 2)
+		return (swap_a(data));
+	if (size == 3)
+		return (sort_three(data));
+	if (size > 3 && size <= 5)
+		return (sort_five(data));
 	i = 0;
 	while (data->a)
 	{

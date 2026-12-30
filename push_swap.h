@@ -6,7 +6,7 @@
 /*   By: aziati <aziati@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:31:28 by omel-kas          #+#    #+#             */
-/*   Updated: 2026/12/30 19:42:20 by aziati           ###   ########.fr       */
+/*   Updated: 2026/12/30 21:30:56 by aziati           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,6 @@ int					parse_argument(char *arg, t_data *data, int *seen);
 int					parse_token(char *token, t_data *data, int *seen);
 int					parse_flag(char *str, t_data *data, int *seen);
 int					parse_number(char *str, t_data *data);
-int					is_flag(char *str);
 int					is_valid_number(char *str);
 int					convert_number(char *str, int *result);
 int					has_duplicate(t_stack **a, int value);
@@ -88,8 +87,6 @@ int					stack_len(t_stack **stack);
 /* ==================== STRING UTILITIES ==================== */
 
 size_t				ft_strlen(char const *s);
-int					ft_atoi(char *str);
-int					ft_isdigit(int c);
 int					ft_strncmp(char *s1, char *s2, size_t n);
 char				**ft_split(char *s, char c);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
