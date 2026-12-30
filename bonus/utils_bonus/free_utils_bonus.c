@@ -1,24 +1,35 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   is_sorted.c                                        :+:      :+:    :+:   */
+/*   free_utils_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aziati <aziati@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/17 12:07:23 by aziati            #+#    #+#             */
+/*   Created: 2026/12/09 11:54:41 by aziati            #+#    #+#             */
 /*   Updated: 2026/12/18 15:57:09 by aziati           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../checker_bonus.h"
 
-int	is_sorted(t_stack *stack)
+void	free_stack(t_stack **stack)
 {
-	while (stack && stack->next)
+	t_stack	*temp;
+
+	if (!stack)
+		return ;
+	while (*stack)
 	{
-		if (stack->value > stack->next->value)
-			return (0);
-		stack = stack->next;
+		temp = (*stack)->next;
+		free(*stack);
+		*stack = temp;
 	}
-	return (1);
+}
+
+void	free_data(t_checker *data)
+{
+	if (!data)
+		return ;
+	free_stack(&data->a);
+	free_stack(&data->b);
 }

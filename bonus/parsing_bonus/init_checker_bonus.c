@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   read_instruction.c                                 :+:      :+:    :+:   */
+/*   init_checker_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aziati <aziati@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,21 +12,31 @@
 
 #include "../checker_bonus.h"
 
-int	read_instruction(t_checker *checker)
+void	init_chacker(t_checker *checker)
 {
-	char	*line;
+	checker->a = NULL;
+	checker->b = NULL;
+}
 
-	line = get_next_line(0);
-	while (line)
+void	free_checker(t_checker *checker)
+{
+	t_stack	*current;
+	t_stack	*next;
+
+	current = checker->a;
+	while (current)
 	{
-		if (!excute_instruction(line, checker))
-		{
-			free(line);
-			free_checker(checker);
-			return (0);
-		}
-		free(line);
-		line = get_next_line(0);
+		next = current->next;
+		free(current);
+		current = next;
 	}
-	return (1);
+	current = checker->b;
+	while (current)
+	{
+		next = current->next;
+		free(current);
+		current = next;
+	}
+	checker->a = NULL;
+	checker->b = NULL;
 }

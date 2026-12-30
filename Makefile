@@ -39,23 +39,23 @@ SRCS = main.c \
 # Bonus
 
 BONUS_SRCS = bonus/main_bonus.c \
-             bonus/gnl_bonus/get_next_line.c \
-             bonus/gnl_bonus/get_next_line_utils.c \
+             bonus/gnl_bonus/get_next_line_bonus.c \
+             bonus/gnl_bonus/get_next_line_utils_bonus.c \
              bonus/operations_bonus/push_ab_bonus.c \
              bonus/operations_bonus/reverse_rotate_ab_bonus.c \
              bonus/operations_bonus/rotate_ab_bonus.c \
              bonus/operations_bonus/swap_bonus.c \
              bonus/parsing_bonus/pars_args_bonus.c \
              bonus/parsing_bonus/parse_checker_argument_bonus.c \
-             bonus/parsing_bonus/init_checker.c \
+             bonus/parsing_bonus/init_checker_bonus.c \
              bonus/instruction_bonus/check_result_bonus.c \
-             bonus/instruction_bonus/excute_instruction.c \
-             bonus/instruction_bonus/read_instruction.c \
-             bonus/utils_bonus/stack_utils.c \
+             bonus/instruction_bonus/excute_instruction_bonus.c \
+             bonus/instruction_bonus/read_instruction_bonus.c \
+             bonus/utils_bonus/stack_utils_bonus.c \
              bonus/utils_bonus/parse_number_bonus.c \
-             bonus/utils_bonus/split.c \
-             bonus/utils_bonus/free_utils.c \
-             bonus/utils_bonus/is_sorted.c
+             bonus/utils_bonus/split_bonus.c \
+             bonus/utils_bonus/free_utils_bonus.c \
+             bonus/utils_bonus/is_sorted_bonus.c
 
 OBJS = $(SRCS:.c=.o)
 OBJS_BONUS = $(BONUS_SRCS:.c=.o)
